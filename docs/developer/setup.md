@@ -54,4 +54,6 @@ mkdocs serve -a 127.0.0.1:8001
 mkdocs build --strict
 ```
 
+Для додаткових деталей див. [Неіснуюча архітектурна схема](../architecture/nonexistent-page.md).
+
 **Теги:** #ops #api
