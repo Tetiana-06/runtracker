@@ -1,0 +1,2235 @@
+
+<!doctype html>
+<html lang="uk" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Корпоративна база знань та API-документація системи RunTracker (Documentation as Code)">
+      
+      
+      
+        <link rel="canonical" href="https://tetiana-06.github.io/runtracker/archive/LAB1_GUIDE/">
+      
+      
+        <link rel="prev" href="../../architecture/adr/0003-documentation-as-code-mkdocs-openapi/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Інструкція ЛР№1 (Deprecated) - RunTracker Knowledge Base</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no1-runtracker" class="md-skip">
+          Перейти до змісту
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Хедер">
+    <a href="../.." title="RunTracker Knowledge Base" class="md-header__button md-logo" aria-label="RunTracker Knowledge Base" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RunTracker Knowledge Base
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Інструкція ЛР№1 (Deprecated)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Перемкнути на темну тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Перемкнути на темну тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Перемкнути на світлу тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Перемкнути на світлу тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Пошук" placeholder="Пошук" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Шукати">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистити" aria-label="Очистити" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Пошук розпочато
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Tetiana-06/runtracker" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Tetiana-06/runtracker
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Головна (Рівень 1)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../developer/setup/" class="md-tabs__link">
+          
+  
+  
+  Розробникам (Рівень 2)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  
+  API Документація (Рівень 3)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/sdd/" class="md-tabs__link">
+          
+  
+  
+  Архітектура (Рівень 4)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Архів (Deprecated)
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RunTracker Knowledge Base" class="md-nav__button md-logo" aria-label="RunTracker Knowledge Base" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RunTracker Knowledge Base
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Tetiana-06/runtracker" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Tetiana-06/runtracker
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Головна (Рівень 1)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Розробникам (Рівень 2)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Розробникам (Рівень 2)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Локальне середовище
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Правила внеску (CONTRIBUTING)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Регламент супроводу
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/handover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Передача знань (Handover)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Документація (Рівень 3)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Документація (Рівень 3)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Інтерактивний Swagger UI
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/code-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Довідник коду (Docstrings)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архітектура (Рівень 4)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Архітектура (Рівень 4)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Системний дизайн (SDD)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/isd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Специфікація інфраструктури (ISD)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реєстр ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/0001-hybrid-database-strategy-sqlite-postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Гібридна БД
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/0002-fastapi-modular-monolith-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: FastAPI моноліт
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/0003-documentation-as-code-mkdocs-openapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Documentation as Code
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архів (Deprecated)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Архів (Deprecated)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Інструкція ЛР№1 (Deprecated)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deprecated"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Інструкція ЛР№1 (Deprecated)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deprecated"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Крок 0. Підготовка репозиторію
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-sast-baseline-scan-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 1. Інтеграція SAST та Baseline Scan (2 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 1. Інтеграція SAST та Baseline Scan (2 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sonarcloud-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Варіант А — SonarCloud (рекомендований, ~10 хвилин)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sonarqube-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Варіант Б — локальний SonarQube у Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пункт 5 завдання — перевірка оновлення метрик
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Таблиця Baseline (заповніть своїми числами зі скріншотів)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-quality-gate-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 2. Кастомний Quality Gate (3 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 2. Кастомний Quality Gate (3 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архітектурне обґрунтування (готові абзаци для звіту)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fail-pass-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 3. Симуляція FAIL → відновлення PASS (2.5 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 3. Симуляція FAIL → відновлення PASS (2.5 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Крок 1. Коміт із порушеннями (стан FAIL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Крок 2. Коміт із рефакторингом (повернення в PASS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перевірка історії (знадобиться на захисті)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cognitive-complexity-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 4. Зниження Cognitive Complexity (2.5 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 4. Зниження Cognitive Complexity (2.5 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sonar-issues-rule-pythons3776" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дві проблемні ділянки (знайдіть їх у Sonar: Issues → Rule python:S3776)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рефакторинг
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Що саме змінилося (для розділу «Code Review» у звіті)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Доказ ефекту
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фінальна порівняльна таблиця (шаблон звіту)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Технічний висновок (каркас, доповніть своїми числами)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чеклист захисту (5 хвилин)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Крок 0. Підготовка репозиторію
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-sast-baseline-scan-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 1. Інтеграція SAST та Baseline Scan (2 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 1. Інтеграція SAST та Baseline Scan (2 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sonarcloud-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Варіант А — SonarCloud (рекомендований, ~10 хвилин)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sonarqube-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Варіант Б — локальний SonarQube у Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пункт 5 завдання — перевірка оновлення метрик
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Таблиця Baseline (заповніть своїми числами зі скріншотів)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-quality-gate-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 2. Кастомний Quality Gate (3 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 2. Кастомний Quality Gate (3 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архітектурне обґрунтування (готові абзаци для звіту)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fail-pass-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 3. Симуляція FAIL → відновлення PASS (2.5 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 3. Симуляція FAIL → відновлення PASS (2.5 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Крок 1. Коміт із порушеннями (стан FAIL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Крок 2. Коміт із рефакторингом (повернення в PASS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перевірка історії (знадобиться на захисті)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cognitive-complexity-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Завдання 4. Зниження Cognitive Complexity (2.5 бали)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Завдання 4. Зниження Cognitive Complexity (2.5 бали)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sonar-issues-rule-pythons3776" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дві проблемні ділянки (знайдіть їх у Sonar: Issues → Rule python:S3776)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рефакторинг
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Що саме змінилося (для розділу «Code Review» у звіті)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Доказ ефекту
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фінальна порівняльна таблиця (шаблон звіту)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Технічний висновок (каркас, доповніть своїми числами)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чеклист захисту (5 хвилин)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<blockquote>
+<p><strong>DEPRECATED (Застарілий документ):</strong> Ця інструкція стосувалася початкового етапу ЛР№1 і переведена у статус <code>deprecated</code>.<br />
+Актуальний гайд із запуску та розробки див. у <a href="../../developer/setup/">Налаштуванні локального середовища</a> ([[setup]]).</p>
+</blockquote>
+<h1 id="no1-runtracker">Лабораторна робота №1 — покрокова інструкція на базі RunTracker</h1>
+<p>Автоматизований контроль якості програмного проєкту. Нижче — весь маршрут від першого
+сканування до захисту, з готовими командами, кодом порушень і текстами обґрунтувань для звіту.</p>
+<p>Орієнтовний час: <strong>1.5–2 години</strong> (з них ~30 хв — очікування сканувань).</p>
+<hr />
+<h2 id="0">Крок 0. Підготовка репозиторію</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>runtracker
+git<span class="w"> </span>init
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: initial RunTracker application (baseline)"</span>
+gh<span class="w"> </span>repo<span class="w"> </span>create<span class="w"> </span>runtracker<span class="w"> </span>--public<span class="w"> </span>--source<span class="o">=</span>.<span class="w"> </span>--push<span class="w">   </span><span class="c1"># або створіть репозиторій вручну</span>
+</code></pre></div>
+<p>Перевірте, що застосунок запускається (це знадобиться на захисті):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python<span class="w"> </span>seed.py
+uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--reload
+</code></pre></div>
+<hr />
+<h2 id="1-sast-baseline-scan-2">Завдання 1. Інтеграція SAST та Baseline Scan (2 бали)</h2>
+<h3 id="sonarcloud-10">Варіант А — SonarCloud (рекомендований, ~10 хвилин)</h3>
+<ol>
+<li><a href="https://sonarcloud.io">https://sonarcloud.io</a> → <strong>Log in with GitHub</strong>.</li>
+<li><strong>+ → Analyze new project</strong> → оберіть репозиторій <code>runtracker</code>.</li>
+<li>У <strong>Administration → Analysis Method</strong> вимкніть <em>Automatic Analysis</em> (нам потрібне
+   покриття тестами з CI) і оберіть <strong>With GitHub Actions</strong>.</li>
+<li>Скопійте <code>SONAR_TOKEN</code> і додайте його в GitHub: <strong>Settings → Secrets and variables →
+   Actions → New repository secret</strong>.</li>
+<li>Впишіть у <code>sonar-project.properties</code> свої <code>sonar.projectKey</code> та <code>sonar.organization</code>
+   (їх видно на сторінці проєкту в SonarCloud).</li>
+<li>Закомітьте — workflow <code>.github/workflows/sonar.yml</code> запустить тести з покриттям
+   і сканування автоматично.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>sonar-project.properties
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"ci: configure SonarCloud analysis with coverage report"</span>
+git<span class="w"> </span>push
+</code></pre></div>
+<h3 id="sonarqube-docker">Варіант Б — локальний SonarQube у Docker</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>sonar<span class="w"> </span>up<span class="w"> </span>-d<span class="w">          </span><span class="c1"># http://localhost:9000 (admin/admin)</span>
+<span class="nb">cd</span><span class="w"> </span>backend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pytest<span class="w"> </span>--cov<span class="o">=</span>app<span class="w"> </span>--cov-report<span class="o">=</span>xml:coverage.xml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+<span class="nv">SONAR_TOKEN</span><span class="o">=</span>&lt;ваш<span class="w"> </span>токен&gt;<span class="w"> </span>./scripts/scan.sh
+</code></pre></div>
+<h3 id="5">Пункт 5 завдання — перевірка оновлення метрик</h3>
+<p>Аналізатор має реагувати на зміни коду. Зробіть мінімальну правку й повторіть сканування:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># додайте коментар у backend/app/services/pace.py, наприклад</span>
+<span class="c1"># «# Примітка: показник RIEGEL_EXPONENT підібраний для дистанцій 5–42 км»</span>
+git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"docs: add clarifying comment to pace service"</span>
+git<span class="w"> </span>push
+</code></pre></div>
+<p>У SonarCloud має з'явитися нова дата аналізу та оновлений розмір кодової бази — зробіть скріншот.</p>
+<h3 id="baseline">Таблиця Baseline (заповніть своїми числами зі скріншотів)</h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Де дивитися в Sonar</th>
+<th>Ваше значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bugs (Blocker / Critical / Major)</td>
+<td>Overview → Reliability</td>
+<td></td>
+</tr>
+<tr>
+<td>Vulnerabilities</td>
+<td>Overview → Security</td>
+<td></td>
+</tr>
+<tr>
+<td>Security Hotspots</td>
+<td>Overview → Security Review</td>
+<td></td>
+</tr>
+<tr>
+<td>Code Smells</td>
+<td>Overview → Maintainability</td>
+<td></td>
+</tr>
+<tr>
+<td>Technical Debt</td>
+<td>Overview → Maintainability</td>
+<td></td>
+</tr>
+<tr>
+<td>Duplicated Lines %</td>
+<td>Overview → Duplications</td>
+<td></td>
+</tr>
+<tr>
+<td>Cyclomatic Complexity</td>
+<td>Measures → Complexity</td>
+<td></td>
+</tr>
+<tr>
+<td>Cognitive Complexity</td>
+<td>Measures → Complexity</td>
+<td></td>
+</tr>
+<tr>
+<td>Coverage %</td>
+<td>Overview → Coverage</td>
+<td></td>
+</tr>
+<tr>
+<td>Lines of Code</td>
+<td>Overview</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Що очікувати.</strong> У проєкті свідомо залишено технічний борг: два методи з високою
+когнітивною складністю (<code>generate_training_plan</code>, <code>check_equipment_status</code>).
+Тому в Baseline буде кілька Code Smells — це нормально й потрібно для Завдання 4.
+Дублювання на старті ≈ 0%, багів і вразливостей немає.</p>
+</blockquote>
+<p><strong>Опис об'єкта дослідження для звіту (можна взяти як є):</strong></p>
+<blockquote>
+<p>Об'єктом дослідження є вебзастосунок RunTracker — сервіс трекінгу бігових тренувань
+і підготовки до забігів. Бекенд реалізовано на Python 3.12 (FastAPI, SQLAlchemy 2.0),
+сховище — PostgreSQL 16, клієнтська частина — Vue 3 без етапу збірки. Обсяг кодової бази
+становить близько 1100 рядків, з яких ~900 — Python-код бізнес-логіки та HTTP-шару.
+Проєкт має шарову архітектуру: <code>routers</code> (HTTP), <code>services</code> (бізнес-логіка),
+<code>models</code>/<code>schemas</code> (доменна модель і контракти API). Засіб статичного аналізу —
+SonarCloud (аналіз через GitHub Actions, сканер SonarSource/sonarqube-scan-action@v4),
+покриття тестами постачається у форматі <code>coverage.xml</code> від pytest-cov.</p>
+</blockquote>
+<hr />
+<h2 id="2-quality-gate-3">Завдання 2. Кастомний Quality Gate (3 бали)</h2>
+<p><strong>Quality Gates → Create</strong> → назва <code>Custom-Gate-Lab1</code> → <strong>Add condition</strong> ×4 →
+<strong>Projects → Select</strong> → прив'яжіть <code>runtracker</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Категорія</th>
+<th>Умова в Sonar</th>
+<th>Поріг</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>On New Code</td>
+<td>Bugs</td>
+<td><strong>= 0</strong> (is greater than 0 → fail)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>On New Code</td>
+<td>Security Hotspots Reviewed</td>
+<td><strong>= 100%</strong> (is less than 100%)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>On Overall Code</td>
+<td>Duplicated Lines (%)</td>
+<td><strong>≤ 3.0%</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>On Overall Code</td>
+<td>Cognitive Complexity</td>
+<td><strong>≤ (baseline + 15%)</strong> — підставте своє число</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Важливо про критерій 4.</strong> У Quality Gate метрика <code>Cognitive Complexity</code> рахується
+сумарно по проєкту, тому поріг береться від Baseline із запасом (наприклад, baseline 95 →
+поріг 110). А обмеження <strong>на один метод (≤ 15)</strong> задається не в Gate, а в
+<strong>Quality Profiles → правило <code>python:S3776</code> "Cognitive Complexity of functions should not be
+too high" → Threshold = 15</strong>. На захисті це варто проговорити: gate контролює систему
+загалом, правило профілю — окремий метод. Якщо у вашій версії Sonar метрики
+<code>Cognitive Complexity</code> немає серед умов, замініть критерій 4 на
+<strong>Maintainability Rating on Overall Code = A</strong> або <strong>Technical Debt Ratio ≤ 5%</strong>
+і поясніть це в звіті.</p>
+</blockquote>
+<h3 id="_1">Архітектурне обґрунтування (готові абзаци для звіту)</h3>
+<p><strong>1. New Bugs = 0 (Zero Bug Policy на новому коді).</strong>
+RunTracker оперує даними, на підставі яких бігун планує навантаження: помилка в розрахунку
+темпу, пульсової зони чи обсягу плану транслюється безпосередньо в ризик перетренованості
+або травми. Дефекти в шарі <code>services</code> не мають візуального прояву в інтерфейсі — вони просто
+повертають правдоподібне, але хибне число. Тому нові баги блокуються на рівні Pull Request:
+вартість їх виправлення на етапі код-рев'ю на порядок нижча, ніж після релізу.</p>
+<p><strong>2. New Security Hotspots Reviewed = 100%.</strong>
+Застосунок зберігає персональні дані (вік, пульс спокою, історія травм) — це чутлива
+інформація про здоров'я. Hotspot не є доведеною вразливістю, тому автоматично його
+відхилити не можна, але й пропускати без огляду не можна теж: саме через неперевірені
+місця (рядки підключення до БД, робота з токенами, хешування) виникає більшість витоків.
+Поріг 100% робить ручний аудит безпеки обов'язковою частиною процесу, а не доброю волею
+розробника.</p>
+<p><strong>3. Duplicated Lines % ≤ 3% (Overall Code).</strong>
+Бізнес-логіка проєкту сконцентрована в сервісах (<code>pace</code>, <code>gear</code>, <code>plans</code>, <code>analytics</code>),
+і формули в них використовуються з кількох маршрутів одночасно. Копіювання такого коду
+означає, що зміна формули (наприклад, ліміту пробігу кросівок) доведеться вносити в кількох
+місцях, і одне з них неминуче забудуть — класична причина розходження поведінки API та
+інтерфейсу. Поріг 3% встановлено з невеликим запасом до фактичного Baseline і відповідає
+принципу DRY: дозволяє дрібні технічні збіги (схожі сигнатури, boilerplate), але блокує
+копіювання логічних блоків.</p>
+<p><strong>4. Cognitive Complexity (≤ 15 на метод / сумарний поріг на проєкт).</strong>
+Проєкт розвиватиметься саме в генераторі планів — додаватимуться нові дистанції, фази
+підготовки, типи тренувань. Метод із когнітивною складністю понад 15 неможливо безпечно
+змінити без повного перечитування: розробник не утримує всі гілки в робочій пам'яті, тому
+кожна правка дає високу ймовірність регресії. Обмеження складності — це прямий контроль
+вартості супроводу: воно змушує декомпозувати логіку в момент написання, а не через рік.</p>
+<p><strong>Скріншоти для звіту:</strong> вікно Quality Gate з усіма 4 умовами + Overview проєкту зі статусом
+<strong>PASS</strong> (зелений).</p>
+<hr />
+<h2 id="3-fail-pass-25">Завдання 3. Симуляція FAIL → відновлення PASS (2.5 бали)</h2>
+<p>Історія Git має чітко показувати три стани. Baseline уже закомічено в Кроці 0.</p>
+<h3 id="1-fail">Крок 1. Коміт із порушеннями (стан FAIL)</h3>
+<p><strong>Порушення А (New Code: Bug + Vulnerability + Hotspots).</strong>
+Скопіюйте <code>docs/violations/01_new_code_violations.py</code> у <code>backend/app/services/notifications.py</code>.
+Що спрацює: захардкоджені паролі й токени, ділення на нуль, MD5 без солі, <code>verify=False</code>,
+невикористана змінна.</p>
+<p><strong>Порушення Б (Overall Code: дублювання).</strong>
+З файлу <code>docs/violations/02_duplicated_block.py</code> створіть <strong>два</strong> файли з однаковим тілом
+функції та різними назвами:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend/app/services
+<span class="c1"># report_export_csv.py  -&gt; функція build_csv_report</span>
+<span class="c1"># report_export_json.py -&gt; функція build_json_report  (тіло ідентичне)</span>
+</code></pre></div>
+<p>Зафіксуйте:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"chore: inject intentional quality violations for testing QG triggers"</span>
+git<span class="w"> </span>push
+</code></pre></div>
+<p>Дочекайтеся сканування. У Sonar має бути <strong>FAIL</strong> і видно, які саме умови почервоніли:
+<em>New Bugs &gt; 0</em> і <em>Duplicated Lines % &gt; 3%</em>. <strong>Скріншот обов'язковий</strong> — на ньому має бути
+видно обидві причини.</p>
+<blockquote>
+<p>Якщо дублювання не спрацювало: детектор Sonar вимагає достатньо великий однаковий блок.
+Збільште тіло функції (скопіюйте блок двічі всередині кожного файлу) або створіть третій
+файл-копію та проскануйте ще раз.</p>
+</blockquote>
+<h3 id="2-pass">Крок 2. Коміт із рефакторингом (повернення в PASS)</h3>
+<p>Виправляти потрібно <strong>інженерно</strong>, а не видаленням коду:</p>
+<ol>
+<li>Видаліть <code>notifications.py</code> (або приберіть з нього хардкод, ділення на нуль, MD5
+   і <code>verify=False</code> — у звіті це виглядає сильніше).</li>
+<li>Дублювання винесіть у спільний модуль: створіть
+   <code>backend/app/services/report_builder.py</code> з коду <code>docs/violations/03_duplication_fix.py</code>,
+   а в обох експортерах залиште по три рядки-делегати.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>pytest<span class="w">                       </span><span class="c1"># переконайтеся, що всі 30 тестів зелені</span>
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"refactor: resolve quality gate violations and apply clean code practices"</span>
+git<span class="w"> </span>push
+</code></pre></div>
+<p>Статус має повернутися в <strong>PASS</strong> — скріншот.</p>
+<h3 id="_2">Перевірка історії (знадобиться на захисті)</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span>
+<span class="c1"># refactor: resolve quality gate violations and apply clean code practices</span>
+<span class="c1"># chore: inject intentional quality violations for testing QG triggers</span>
+<span class="c1"># ci: configure SonarCloud analysis with coverage report</span>
+<span class="c1"># feat: initial RunTracker application (baseline)</span>
+</code></pre></div>
+<hr />
+<h2 id="4-cognitive-complexity-25">Завдання 4. Зниження Cognitive Complexity (2.5 бали)</h2>
+<h3 id="sonar-issues-rule-pythons3776">Дві проблемні ділянки (знайдіть їх у Sonar: Issues → Rule <code>python:S3776</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Файл</th>
+<th>Проблема</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_training_plan()</code></td>
+<td><code>backend/app/services/plans.py</code></td>
+<td>5 рівнів вкладеності: <code>if runner</code> → <code>if weeks &gt; 0</code> → <code>for week</code> → <code>for session</code> → <code>if/elif</code></td>
+</tr>
+<tr>
+<td><code>check_equipment_status()</code></td>
+<td><code>backend/app/services/gear.py</code></td>
+<td><code>if/else</code> на 4 рівні + ланцюг <code>if/elif/elif/else</code> для порогів зносу</td>
+</tr>
+</tbody>
+</table>
+<p>У Sonar відкрийте кожен issue — він показує <strong>точне значення складності</strong> та <strong>час на
+виправлення</strong> (це і є Technical Debt для ділянки, розрахований за моделлю SQALE:
+аналізатор множить кількість «зайвих» пунктів складності на нормативну вартість правки).
+Випишіть ці числа у звіт <strong>до</strong> рефакторингу.</p>
+<h3 id="_3">Рефакторинг</h3>
+<p>Готові версії «ПІСЛЯ» вже лежать у репозиторії й проходять ті самі 30 тестів без жодної
+зміни в тестах — це доказ, що поведінка збереглася:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>docs/refactoring/plans_refactored.py<span class="w"> </span>backend/app/services/plans.py
+cp<span class="w"> </span>docs/refactoring/gear_refactored.py<span class="w">  </span>backend/app/services/gear.py
+<span class="nb">cd</span><span class="w"> </span>backend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pytest<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"refactor: reduce cognitive complexity with guard clauses and extract method"</span>
+git<span class="w"> </span>push
+</code></pre></div>
+<p><strong>Не копіюйте наосліп</strong> — перед захистом прочитайте обидва файли: викладач питатиме, які
+саме техніки застосовані і чому вони знижують метрику.</p>
+<h3 id="code-review">Що саме змінилося (для розділу «Code Review» у звіті)</h3>
+<p><strong><code>generate_training_plan()</code>:</strong></p>
+<ul>
+<li><strong>Guard Clauses</strong> — замість <code>if runner is not None:</code> з тілом на 40 рядків тепер
+  <code>if not runner or weeks &lt;= 0: return []</code> на початку. Зник перший рівень вкладеності,
+  а з ним — обов'язок читача пам'ятати, «в якій гілці ми зараз перебуваємо».</li>
+<li><strong>Extract Method</strong> — логіка розбита на <code>sessions_per_week()</code> (скільки тренувань на
+  тиждень), <code>week_shape()</code> (фаза тижня та довжина довгого бігу), <code>session_profile()</code>
+  (тип тренування і його частка), <code>build_workout()</code> (складання одного дня). Кожна функція
+  має одну відповідальність і зрозумілу назву.</li>
+<li><strong>Replace Nested Conditional with Lookup Table</strong> — ланцюг <code>if beginner / elif
+  intermediate / else</code> замінено словником <code>SESSIONS_BY_LEVEL</code>; додати новий рівень
+  підготовки тепер означає додати рядок у словник, а не гілку в умову.</li>
+<li><strong>Магічні числа → іменовані константи</strong> (<code>TAPER_FACTOR</code>, <code>RECOVERY_FACTOR</code>,
+  <code>WEEKLY_PROGRESSION_KM</code>): код став самодокументованим.</li>
+</ul>
+<p><strong><code>check_equipment_status()</code>:</strong></p>
+<ul>
+<li><strong>Guard Clauses</strong> для двох вироджених випадків (<code>shoe is None</code>, списана пара) — обидва
+  повертають результат одразу, <code>else</code>-гілка на весь метод зникла.</li>
+<li><strong>Extract Method</strong>: <code>mileage_limit()</code> (розрахунок ліміту з поправками на травми, обсяг
+  і рівень) та <code>wear_status()</code> (статус за часткою зносу).</li>
+<li><strong>Таблиця порогів</strong> <code>WEAR_THRESHOLDS</code> замість <code>if/elif/elif/else</code>: бізнес-правила зносу
+  тепер лежать у даних, а не в керуючих конструкціях, і редагуються без ризику зачепити логіку.</li>
+</ul>
+<h3 id="_4">Доказ ефекту</h3>
+<p>Після повторного сканування зафіксуйте у звіті:</p>
+<ul>
+<li>зникнення issues за правилом <code>python:S3776</code> для обох методів;</li>
+<li>зменшення метрики <strong>Cognitive Complexity</strong> у розділі Measures;</li>
+<li>зменшення <strong>Technical Debt</strong> у хвилинах (Overview → Maintainability);</li>
+<li>скріншот GitHub Diff останнього коміту («До» / «Після»).</li>
+</ul>
+<p>Довідково, за незалежним обчисленням (бібліотека <code>cognitive_complexity</code>) найгірші методи
+дають: <code>generate_training_plan</code> — <strong>58 → 9</strong>, <code>check_equipment_status</code> — <strong>29 → 4</strong>.
+Sonar рахує за власною шкалою, тому впишіть у звіт саме <strong>його</strong> числа, а ці наведіть як
+контрольну перевірку.</p>
+<hr />
+<h2 id="_5">Фінальна порівняльна таблиця (шаблон звіту)</h2>
+<table>
+<thead>
+<tr>
+<th>Показник якості</th>
+<th>Baseline</th>
+<th>Failed</th>
+<th>Fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bugs (шт)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Vulnerabilities / Hotspots (шт)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Code Smells (шт)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Technical Debt</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Duplicated Lines %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cognitive Complexity (найгірший метод)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Coverage %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Quality Gate Status</strong></td>
+<td>PASS</td>
+<td>FAIL</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_6">Технічний висновок (каркас, доповніть своїми числами)</h2>
+<p><strong>Cognitive vs Cyclomatic Complexity.</strong> Цикломатична складність рахує кількість незалежних
+шляхів виконання і відповідає на інженерне запитання «скільки тест-кейсів потрібно, щоб
+покрити всі гілки». Вона байдужа до форми коду: плаский <code>switch</code> із 10 гілками та чотири
+вкладені <code>if</code> усередині циклу можуть мати однакову цикломатичну складність, хоча читаються
+абсолютно по-різному. Когнітивна складність вимірює інше — зусилля людини на розуміння коду.
+Вона не нараховує штраф за лінійні структури (<code>switch</code>, послідовність <code>elif</code>), зате додає
+зростаючий штраф за кожен рівень вкладеності та за розриви лінійного читання (<code>break</code>,
+<code>continue</code>, рекурсія, складені логічні вирази). Саме тому в нашому випадку метод
+<code>generate_training_plan</code> мав прийнятну цикломатичну складність, але критичну когнітивну:
+проблемою була не кількість гілок, а глибина драбинки. Для контролю супроводжуваності
+когнітивна складність інформативніша, для планування тестового покриття — цикломатична;
+на практиці їх використовують разом.</p>
+<p><strong>Про доцільність автоматичного контролю боргу на комерційних проєктах.</strong> Quality Gate
+переводить якість із категорії домовленостей у категорію умов збирання: поки борг не
+виміряний і не заблокований технічно, він накопичується непомітно — кожна окрема правка
+здається дешевою. Автоматичний контроль дає три ефекти: борг фіксується в момент появи,
+а не на етапі, коли команда вже «не має часу»; критерії однакові для всіх розробників і не
+залежать від авторитету автора PR; вартість виправлення вимірюється в годинах і стає
+аргументом у розмові з менеджментом. Обмеження теж очевидні: надто жорсткі пороги на
+легасі-проєкті блокують роботу, тому розумною є саме та стратегія, яку ми застосували —
+суворі вимоги до нового коду (New Code) і стримувальні ліміти на код історичний
+(Overall Code), щоб система не деградувала далі.</p>
+<hr />
+<h2 id="5_1">Чеклист захисту (5 хвилин)</h2>
+<p>Відкрийте <strong>три вікна</strong> заздалегідь:</p>
+<ol>
+<li><strong>Браузер, SonarCloud/SonarQube</strong> — фінальний <strong>PASS</strong>.
+   Скажіть: «Налаштовано кастомний профіль <code>Custom-Gate-Lab1</code> із 4 критеріями: на новому коді —
+   New Bugs = 0 і Security Hotspots Reviewed = 100%, на всьому коді — Duplicated Lines ≤ 3%
+   і обмеження когнітивної складності; поріг на метод ≤ 15 заданий правилом S3776 у профілі».</li>
+<li><strong>Термінал</strong> — <code>git log --oneline -n 4</code>: baseline → intentional fail → refactoring pass
+   (+ коміт із рефакторингом складності).</li>
+<li><strong>IDE</strong> — diff <code>plans.py</code> і <code>gear.py</code>. Скажіть: «Метод мав 5 рівнів вкладеності. Застосували
+   Guard Clauses для ранніх виходів, Extract Method для чотирьох самостійних операцій і таблицю
+   пошуку замість ланцюга умов. Когнітивна складність упала з N до M, технічний борг зменшився
+   на X хвилин».</li>
+</ol>
+<p>Плюс тримайте відкритим сам застосунок (<code>uvicorn app.main:app</code>) — питання «а що взагалі
+робить проєкт?» на захисті ставлять майже завжди.</p>
+<p><strong>Два штрафи, яких легко уникнути:</strong></p>
+<ul>
+<li><strong>–2 бали</strong> за незнання різниці між цикломатичною і когнітивною складністю — вивчіть абзац
+  із технічного висновку вище.</li>
+<li><strong>–3 бали</strong> за legacy-код з інтернету без розуміння — тому перед захистом обов'язково
+  прочитайте <code>services/plans.py</code> і <code>services/gear.py</code> та вмійте пояснити, як працює
+  генератор плану й розрахунок ліміту пробігу кросівок.</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Востаннє оновлено">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="13 вересня 2026 р. 19:18:45 UTC">13 вересня 2026 р.</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Створено">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="13 вересня 2026 р. 19:18:45 UTC">13 вересня 2026 р.</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Повернутись нагору
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u0421\u043a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0429\u0435 1 \u0437\u0431\u0456\u0433 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.more.other": "\u0429\u0435 # \u0437\u0431\u0456\u0433\u0456\u0432 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.none": "\u0417\u0431\u0456\u0433\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0437\u0431\u0456\u0433", "search.result.other": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e # \u0437\u0431\u0456\u0433\u0456\u0432", "search.result.placeholder": "\u0420\u043e\u0437\u043f\u043e\u0447\u043d\u0456\u0442\u044c \u043f\u0438\u0441\u0430\u0442\u0438 \u0434\u043b\u044f \u043f\u043e\u0448\u0443\u043a\u0443", "search.result.term.missing": "\u041d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0442\u0443", "select.version": "\u041e\u0431\u0440\u0430\u0442\u0438 \u0432\u0435\u0440\u0441\u0456\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

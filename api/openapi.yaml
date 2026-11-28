@@ -1,0 +1,492 @@
+openapi: 3.0.3
+info:
+  title: RunTracker API
+  version: 1.1.0
+  description: >
+    Формальний API-контракт системи RunTracker (підхід API-first / Single Source of Truth).
+    Описує реальні ендпоінти моніторингу здоров'я, пульсових зон Карвонена, журналу тренувань,
+    аналітики інтенсивності та стану зносу бігових кросівок.
+  contact:
+    name: Tetiana (API Owner)
+    email: tetianashostak1@gmail.com
+servers:
+  - url: http://127.0.0.1:8000
+    description: Локальний сервер розробки (FastAPI + Uvicorn)
+tags:
+  - name: system
+    description: Системні перевірки доступності (Liveness Probe)
+  - name: runners
+    description: Профілі бігунів та розрахунок пульсових зон
+  - name: runs
+    description: Журнал бігових тренувань та аналітика навантаження
+  - name: shoes
+    description: Облік бігового взуття та статусний автомат зносу
+
+paths:
+  /api/health:
+    get:
+      tags:
+        - system
+      summary: Перевірка працездатності API
+      description: Повертає статус доступності FastAPI-сервера та поточну версію застосунку.
+      operationId: getHealth
+      responses:
+        "200":
+          description: Сервіс працює штатно
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+              example:
+                status: ok
+                version: "1.0.0"
+        "500":
+          description: Внутрішня помилка сервера
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/runners/{runner_id}/zones:
+    get:
+      tags:
+        - runners
+      summary: Пульсові зони бігуна за формулою Карвонена
+      description: Обчислює 5 персональних пульсових зон на основі віку та пульсу спокою бігуна.
+      operationId: getRunnerZones
+      parameters:
+        - name: runner_id
+          in: path
+          required: true
+          description: Ідентифікатор бігуна у базі даних
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        "200":
+          description: Список із 5 пульсових зон
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ZoneOut"
+        "404":
+          description: Бігуна з вказаним ідентифікатором не знайдено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Внутрішня помилка сервера
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/runs:
+    post:
+      tags:
+        - runs
+      summary: Реєстрація нового бігового тренування
+      description: Зберігає нове тренування бігуна та автоматично додає дистанцію до пробігу обраної пари кросівок.
+      operationId: createRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunCreate"
+      responses:
+        "201":
+          description: Тренування успішно створено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunOut"
+        "404":
+          description: Бігуна або вказану пару взуття не знайдено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Помилка валідації вхідних даних
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Внутрішня помилка сервера
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/runs/summary/intensity:
+    get:
+      tags:
+        - runs
+      summary: Розподіл тренувань за типами інтенсивності
+      description: Повертає агреговану кількість тренувань бігуна за категоріями (easy, tempo, intervals, long, other). Ендпоінт додано в межах ЛР№10.
+      operationId: getIntensitySummary
+      parameters:
+        - name: runner_id
+          in: query
+          required: true
+          description: Ідентифікатор бігуна для аналітики навантаження
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        "200":
+          description: Розподіл тренувань за інтенсивністю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntensitySummary"
+        "422":
+          description: Некоректний або відсутній параметр runner_id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Внутрішня помилка сервера
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/shoes/{shoe_id}/status:
+    get:
+      tags:
+        - shoes
+      summary: Статус зносу пари кросівок
+      description: Оцінює накопичений кілометраж кросівок відносно ліміту та повертає статус (ok, warning, critical, replace).
+      operationId: getShoeStatus
+      parameters:
+        - name: shoe_id
+          in: path
+          required: true
+          description: Ідентифікатор пари взуття
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        "200":
+          description: Поточний стан зносу кросівок
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShoeStatus"
+        "404":
+          description: Пару взуття не знайдено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Внутрішня помилка сервера
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required:
+        - status
+        - version
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - degraded
+          example: ok
+        version:
+          type: string
+          example: "1.0.0"
+      example:
+        status: ok
+        version: "1.0.0"
+
+    ZoneOut:
+      type: object
+      required:
+        - zone
+        - name
+        - lower_hr
+        - upper_hr
+        - purpose
+      properties:
+        zone:
+          type: integer
+          minimum: 1
+          maximum: 5
+          example: 2
+        name:
+          type: string
+          example: Аеробна (Easy)
+        lower_hr:
+          type: integer
+          example: 132
+        upper_hr:
+          type: integer
+          example: 146
+        purpose:
+          type: string
+          example: Базова витривалість і капіляризація
+      example:
+        zone: 2
+        name: Аеробна (Easy)
+        lower_hr: 132
+        upper_hr: 146
+        purpose: Базова витривалість і капіляризація
+
+    RunCreate:
+      type: object
+      required:
+        - runner_id
+        - distance_km
+        - duration_sec
+      properties:
+        runner_id:
+          type: integer
+          minimum: 1
+          example: 1
+        shoe_id:
+          type: integer
+          nullable: true
+          example: 1
+        distance_km:
+          type: number
+          format: float
+          minimum: 0.1
+          maximum: 300
+          example: 10.5
+        duration_sec:
+          type: integer
+          minimum: 1
+          maximum: 200000
+          example: 3150
+        avg_hr:
+          type: integer
+          nullable: true
+          minimum: 60
+          maximum: 230
+          example: 148
+        workout_type:
+          type: string
+          enum:
+            - easy
+            - long
+            - tempo
+            - intervals
+            - race
+          default: easy
+          example: tempo
+        notes:
+          type: string
+          nullable: true
+          maxLength: 255
+          example: Рівний темповий біг
+        run_date:
+          type: string
+          format: date
+          nullable: true
+          example: "2026-11-29"
+      example:
+        runner_id: 1
+        shoe_id: 1
+        distance_km: 10.5
+        duration_sec: 3150
+        avg_hr: 148
+        workout_type: tempo
+        notes: Рівний темповий біг
+        run_date: "2026-11-29"
+
+    RunOut:
+      type: object
+      required:
+        - id
+        - runner_id
+        - run_date
+        - distance_km
+        - duration_sec
+        - workout_type
+      properties:
+        id:
+          type: integer
+          example: 29
+        runner_id:
+          type: integer
+          example: 1
+        shoe_id:
+          type: integer
+          nullable: true
+          example: 1
+        run_date:
+          type: string
+          format: date
+          example: "2026-11-29"
+        distance_km:
+          type: number
+          format: float
+          example: 10.5
+        duration_sec:
+          type: integer
+          example: 3150
+        avg_hr:
+          type: integer
+          nullable: true
+          example: 148
+        workout_type:
+          type: string
+          enum:
+            - easy
+            - long
+            - tempo
+            - intervals
+            - race
+          example: tempo
+        notes:
+          type: string
+          nullable: true
+          example: Рівний темповий біг
+      example:
+        id: 29
+        runner_id: 1
+        shoe_id: 1
+        run_date: "2026-11-29"
+        distance_km: 10.5
+        duration_sec: 3150
+        avg_hr: 148
+        workout_type: tempo
+        notes: Рівний темповий біг
+
+    IntensityDistribution:
+      type: object
+      required:
+        - easy
+        - tempo
+        - intervals
+        - long
+        - other
+      properties:
+        easy:
+          type: integer
+          example: 12
+        tempo:
+          type: integer
+          example: 6
+        intervals:
+          type: integer
+          example: 4
+        long:
+          type: integer
+          example: 6
+        other:
+          type: integer
+          example: 0
+      example:
+        easy: 12
+        tempo: 6
+        intervals: 4
+        long: 6
+        other: 0
+
+    IntensitySummary:
+      type: object
+      required:
+        - runner_id
+        - total_recorded
+        - intensity_distribution
+      properties:
+        runner_id:
+          type: integer
+          example: 1
+        total_recorded:
+          type: integer
+          example: 28
+        intensity_distribution:
+          $ref: "#/components/schemas/IntensityDistribution"
+      example:
+        runner_id: 1
+        total_recorded: 28
+        intensity_distribution:
+          easy: 12
+          tempo: 6
+          intervals: 4
+          long: 6
+          other: 0
+
+    ShoeStatus:
+      type: object
+      required:
+        - shoe_id
+        - model
+        - mileage_km
+        - limit_km
+        - wear_percent
+        - status
+        - message
+      properties:
+        shoe_id:
+          type: integer
+          example: 1
+        model:
+          type: string
+          example: Nike Pegasus 40
+        mileage_km:
+          type: number
+          format: float
+          example: 430.0
+        limit_km:
+          type: integer
+          example: 700
+        wear_percent:
+          type: number
+          format: float
+          example: 61.4
+        status:
+          type: string
+          enum:
+            - ok
+            - warning
+            - critical
+            - replace
+          example: ok
+        message:
+          type: string
+          example: Стан добрий, можна тренуватися.
+      example:
+        shoe_id: 1
+        model: Nike Pegasus 40
+        mileage_km: 430.0
+        limit_km: 700
+        wear_percent: 61.4
+        status: ok
+        message: Стан добрий, можна тренуватися.
+
+    Error:
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: object
+          description: Опис помилки (рядок FastAPI HTTPException або список помилок валідації)
+          example: Runner not found
+      example:
+        detail: Runner not found

@@ -1,0 +1,2377 @@
+
+<!doctype html>
+<html lang="uk" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Корпоративна база знань та API-документація системи RunTracker (Documentation as Code)">
+      
+      
+      
+        <link rel="canonical" href="https://tetiana-06.github.io/runtracker/api/code-reference/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../architecture/sdd/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Довідник коду (Docstrings) - RunTracker Knowledge Base</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#python-docstrings" class="md-skip">
+          Перейти до змісту
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Хедер">
+    <a href="../.." title="RunTracker Knowledge Base" class="md-header__button md-logo" aria-label="RunTracker Knowledge Base" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RunTracker Knowledge Base
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Довідник коду (Docstrings)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Перемкнути на темну тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Перемкнути на темну тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Перемкнути на світлу тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Перемкнути на світлу тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Пошук" placeholder="Пошук" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Шукати">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистити" aria-label="Очистити" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Пошук розпочато
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Tetiana-06/runtracker" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Tetiana-06/runtracker
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Головна (Рівень 1)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../developer/setup/" class="md-tabs__link">
+          
+  
+  
+  Розробникам (Рівень 2)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  API Документація (Рівень 3)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/sdd/" class="md-tabs__link">
+          
+  
+  
+  Архітектура (Рівень 4)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../archive/LAB1_GUIDE/" class="md-tabs__link">
+          
+  
+  
+  Архів (Deprecated)
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RunTracker Knowledge Base" class="md-nav__button md-logo" aria-label="RunTracker Knowledge Base" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RunTracker Knowledge Base
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Tetiana-06/runtracker" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Tetiana-06/runtracker
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Головна (Рівень 1)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Розробникам (Рівень 2)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Розробникам (Рівень 2)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Локальне середовище
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Правила внеску (CONTRIBUTING)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Регламент супроводу
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/handover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Передача знань (Handover)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Документація (Рівень 3)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Документація (Рівень 3)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Інтерактивний Swagger UI
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Довідник коду (Docstrings)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Довідник коду (Docstrings)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#approuters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакет app.routers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Пакет app.routers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routersplanspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/plans.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersprivacypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/privacy.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersrunnerspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/runners.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersrunspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/runs.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersshoespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/shoes.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appservices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакет app.services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Пакет app.services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servicesanalyticspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/analytics.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesgearpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/gear.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesheart_ratepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/heart_rate.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicespacepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/pace.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesplanspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/plans.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesreport_builderpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/report_builder.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesreport_export_csvpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/report_export_csv.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesreport_export_jsonpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/report_export_json.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesweather_clientpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/weather_client.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appprivacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакет app.privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Пакет app.privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#privacylogging_configpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/logging_config.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacypolicy_gatepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/policy_gate.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacysanitizerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/sanitizer.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacysecuritypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/security.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacyservicepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/service.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архітектура (Рівень 4)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Архітектура (Рівень 4)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Системний дизайн (SDD)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/isd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Специфікація інфраструктури (ISD)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реєстр ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/0001-hybrid-database-strategy-sqlite-postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001: Гібридна БД
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/0002-fastapi-modular-monolith-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002: FastAPI моноліт
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adr/0003-documentation-as-code-mkdocs-openapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0003: Documentation as Code
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--published"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архів (Deprecated)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Архів (Deprecated)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/LAB1_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Інструкція ЛР№1 (Deprecated)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deprecated"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#approuters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакет app.routers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Пакет app.routers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routersplanspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/plans.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersprivacypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/privacy.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersrunnerspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/runners.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersrunspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/runs.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routersshoespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        routers/shoes.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appservices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакет app.services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Пакет app.services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servicesanalyticspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/analytics.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesgearpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/gear.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesheart_ratepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/heart_rate.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicespacepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/pace.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesplanspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/plans.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesreport_builderpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/report_builder.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesreport_export_csvpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/report_export_csv.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesreport_export_jsonpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/report_export_json.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicesweather_clientpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services/weather_client.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appprivacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пакет app.privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Пакет app.privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#privacylogging_configpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/logging_config.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacypolicy_gatepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/policy_gate.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacysanitizerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/sanitizer.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacysecuritypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/security.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacyservicepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privacy/service.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="python-docstrings">Довідник коду (Автогенерація з Python Docstrings)</h1>
+<p>Цей розділ автоматично згенеровано скриптом <code>scripts/generate_code_docs.py</code> на основі docstrings модулів <code>backend/app/</code>.</p>
+<p>Пов’язані документи: [[index]], [[sdd]], [[setup]].</p>
+<h2 id="approuters">Пакет <code>app.routers</code></h2>
+<h3 id="routersplanspy"><code>routers/plans.py</code></h3>
+<p>Маршрути генерації планів підготовки до забігу.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_plan(payload, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>latest_plan(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>total_volume(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>race_forecast(known_distance_km, known_time_sec, race)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>get_weather_adjusted_plan()</code></td>
+<td>Отримання погодних умов із гарантованою відмовостійкістю.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="routersprivacypy"><code>routers/privacy.py</code></h3>
+<ul>
+<li>API-маршрути Privacy Engineering та вимог GDPR (Articles 7, 15, 17).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_personal_data_export(subject_id, request, db, principal)</code></td>
+<td>Формує авторизований structured export персональних даних суб'єкта.</td>
+</tr>
+<tr>
+<td><code>anonymize_user(subject_id, request, db, principal)</code></td>
+<td>Виконує транзакційний та ідемпотентний workflow незворотної анонімізації суб'єкта.</td>
+</tr>
+<tr>
+<td><code>list_consents(subject_id, db, principal)</code></td>
+<td>Повертає список актуальних згод користувача.</td>
+</tr>
+<tr>
+<td><code>handle_grant_consent(subject_id, payload, db, principal)</code></td>
+<td>Реєструє надання згоди для конкретної мети обробки.</td>
+</tr>
+<tr>
+<td><code>handle_revoke_consent(subject_id, payload, db, principal)</code></td>
+<td>Негайно відкликає надану згоду (Zero Delay Revocation).</td>
+</tr>
+<tr>
+<td><code>get_history(subject_id, db, principal)</code></td>
+<td>Повертає історію аудиту змін згод (Accountability).</td>
+</tr>
+<tr>
+<td><code>send_marketing_digest(subject_id, db, principal)</code></td>
+<td>Маркетингова операція: виконується ТІЛЬКИ за наявності активної згоди MARKETING_EMAIL.</td>
+</tr>
+<tr>
+<td><code>track_optional_analytics(subject_id, db, principal)</code></td>
+<td>Збір розширеної аналітики: виконується ТІЛЬКИ за згоди OPTIONAL_ANALYTICS (ізоляція цілей).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="routersrunnerspy"><code>routers/runners.py</code></h3>
+<p>Маршрути профілю бігуна та пульсових зон.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_runner_or_404(db, runner_id)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>create_runner(payload, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>list_runners(db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>get_runner(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>get_zones(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="routersrunspy"><code>routers/runs.py</code></h3>
+<p>Маршрути тренувань: додавання, перелік, аналітика.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serialize(run)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>create_run(payload, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>list_runs(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>run_details(run_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>weekly(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>insights(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>intensity_breakdown(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="routersshoespy"><code>routers/shoes.py</code></h3>
+<p>Маршрути обліку бігового взуття.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>to_dict(shoe)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>runner_to_dict(runner)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>create_shoe(payload, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>list_shoes(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>shoe_status(shoe_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>overview(runner_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>retire_shoe(shoe_id, db)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appservices">Пакет <code>app.services</code></h2>
+<h3 id="servicesanalyticspy"><code>services/analytics.py</code></h3>
+<p>Агрегована аналітика тренувань: тижневі зведення та тренувальне навантаження.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>week_start(day)</code></td>
+<td>Понеділок того тижня, до якого належить дата.</td>
+</tr>
+<tr>
+<td><code>session_load(distance_km, workout_type)</code></td>
+<td>Умовне навантаження однієї сесії: кілометри з коефіцієнтом інтенсивності.</td>
+</tr>
+<tr>
+<td><code>weekly_summaries(runs, limit)</code></td>
+<td>Групує тренування по тижнях і рахує ключові показники.</td>
+</tr>
+<tr>
+<td><code>volume_trend(summaries)</code></td>
+<td>Порівнює обсяг останнього тижня з попереднім.</td>
+</tr>
+<tr>
+<td><code>personal_bests(runs)</code></td>
+<td>Найшвидший темп на типових дистанціях серед усіх тренувань.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicesgearpy"><code>services/gear.py</code></h3>
+<p>Облік зносу бігового взуття та попередження про заміну.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wear_percent(mileage_km, limit_km)</code></td>
+<td>Відсоток виробленого ресурсу пари.</td>
+</tr>
+<tr>
+<td><code>remaining_km(mileage_km, limit_km)</code></td>
+<td>Скільки кілометрів ще можна пробігти до рекомендованої заміни.</td>
+</tr>
+<tr>
+<td><code>mileage_limit(shoe, runner)</code></td>
+<td>Ліміт пробігу пари з поправкою на профіль бігуна.</td>
+</tr>
+<tr>
+<td><code>wear_status(ratio)</code></td>
+<td>Статус і рекомендація за часткою виробленого ресурсу.</td>
+</tr>
+<tr>
+<td><code>unknown_shoe_status()</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>retired_shoe_status(shoe)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+<tr>
+<td><code>check_equipment_status(shoe, runner)</code></td>
+<td>Повертає статус пари кросівок з урахуванням профілю бігуна.</td>
+</tr>
+<tr>
+<td><code>fleet_overview(shoes, runner)</code></td>
+<td>Зведення по всьому взуттю бігуна.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicesheart_ratepy"><code>services/heart_rate.py</code></h3>
+<p>Пульсові зони: оцінка максимального пульсу та розрахунок зон за Карвоненом.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>estimate_max_hr(age)</code></td>
+<td>Оцінка максимального пульсу за формулою Танаки: 208 - 0.7 * вік.</td>
+</tr>
+<tr>
+<td><code>karvonen_zones(age, resting_hr)</code></td>
+<td>Пульсові зони за резервом серця (метод Карвонена).</td>
+</tr>
+<tr>
+<td><code>classify_hr(avg_hr, zones)</code></td>
+<td>Визначає номер зони для середнього пульсу тренування.</td>
+</tr>
+<tr>
+<td><code>zone_distribution(runs, zones)</code></td>
+<td>Розподіл часу тренувань за зонами у відсотках.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicespacepy"><code>services/pace.py</code></h3>
+<p>Розрахунки темпу, спліт-таблиць та прогнозу результату на дистанції.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pace_seconds_per_km(distance_km, duration_sec)</code></td>
+<td>Середній темп у секундах на кілометр.</td>
+</tr>
+<tr>
+<td><code>format_pace(seconds_per_km)</code></td>
+<td>Форматує темп у вигляді 5:24 /км.</td>
+</tr>
+<tr>
+<td><code>format_duration(duration_sec)</code></td>
+<td>Форматує тривалість у вигляді 1:23:45 або 23:45.</td>
+</tr>
+<tr>
+<td><code>speed_kmh(distance_km, duration_sec)</code></td>
+<td>Середня швидкість у км/год.</td>
+</tr>
+<tr>
+<td><code>predict_race_time(known_distance_km, known_time_sec, target_distance_km)</code></td>
+<td>Прогноз часу на цільовій дистанції за формулою Рігеля.</td>
+</tr>
+<tr>
+<td><code>split_table(target_distance_km, target_time_sec)</code></td>
+<td>Рівномірна розкладка по кілометрах для цільового часу.</td>
+</tr>
+<tr>
+<td><code>training_paces(threshold_pace_sec)</code></td>
+<td>Похідні тренувальні темпи від порогового (за логікою Деніелса, спрощено).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicesplanspy"><code>services/plans.py</code></h3>
+<p>Генератор індивідуальних планів підготовки до забігів 5 км / 10 км / 21 км.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_long_run_km(target_distance_km)</code></td>
+<td>Стартова довжина довгого бігу залежно від цільової дистанції.</td>
+</tr>
+<tr>
+<td><code>sessions_per_week(runner)</code></td>
+<td>Кількість тренувань на тиждень: травми мають пріоритет над рівнем.</td>
+</tr>
+<tr>
+<td><code>week_shape(week, weeks, long_run_km)</code></td>
+<td>Фаза тижня та довжина довгого бігу в ньому.</td>
+</tr>
+<tr>
+<td><code>session_profile(session, level, phase)</code></td>
+<td>Тип тренування та його частка від довгого бігу тижня.</td>
+</tr>
+<tr>
+<td><code>session_intensity(level, phase)</code></td>
+<td>Інтенсивність тижня залежно від рівня бігуна та фази плану.</td>
+</tr>
+<tr>
+<td><code>build_workout(session, level, phase, long_run_km)</code></td>
+<td>Одне тренування дня.</td>
+</tr>
+<tr>
+<td><code>generate_training_plan(runner, target_distance_km, weeks)</code></td>
+<td>Будує потижневий план тренувань.</td>
+</tr>
+<tr>
+<td><code>plan_volume(plan)</code></td>
+<td>Сумарний обсяг усього плану в кілометрах.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicesreport_builderpy"><code>services/report_builder.py</code></h3>
+<p>ВИПРАВЛЕННЯ дублювання (Лаб.1, Завд.3, крок «повернення до PASS»).</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_report_summary(runs)</code></td>
+<td>Єдина реалізація зведення, спільна для всіх форматів експорту.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicesreport_export_csvpy"><code>services/report_export_csv.py</code></h3>
+<p>Опис модуля відсутній.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_csv_report(runs)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicesreport_export_jsonpy"><code>services/report_export_json.py</code></h3>
+<p>Опис модуля відсутній.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_json_report(runs)</code></td>
+<td>Без додаткового опису.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servicesweather_clientpy"><code>services/weather_client.py</code></h3>
+<p>Клієнт для отримання погодних умов перед генерацією плану тренувань.</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_weather_with_resilience(target_url, policy)</code></td>
+<td>Отримання погоди із застосуванням патернів Retry, Backoff та Fallback.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appprivacy">Пакет <code>app.privacy</code></h2>
+<h3 id="privacylogging_configpy"><code>privacy/logging_config.py</code></h3>
+<p>Конфігурація централізованого безпечного логування (Privacy by Design Logging).</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setup_privacy_logging(log_level)</code></td>
+<td>Ініціалізує політику безпечного логування для всіх логерів застосунку.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="privacypolicy_gatepy"><code>privacy/policy_gate.py</code></h3>
+<p>4 - Шлюз перевірки згод (Consent Policy Gate - GDPR Article 7).</p>
+<h3 id="privacysanitizerpy"><code>privacy/sanitizer.py</code></h3>
+<p>Модуль централізованого санітизування та маскування даних (GDPR Secure Logging).</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mask_email(email)</code></td>
+<td>Частково маскує адресу електронної пошти.</td>
+</tr>
+<tr>
+<td><code>mask_phone(phone)</code></td>
+<td>Частково маскує номер телефону для діагностики, зберігаючи префікс і останні цифри.</td>
+</tr>
+<tr>
+<td><code>sanitize_text(text)</code></td>
+<td>Санітизує довільний текстовий рядок: маскує email, телефони та замінює секрети на [REDACTED].</td>
+</tr>
+<tr>
+<td><code>sanitize_value(val)</code></td>
+<td>Рекурсивно санітизує об'єкт будь-якого типу: dict, list, Pydantic, Exception, str тощо.</td>
+</tr>
+<tr>
+<td><code>sanitize_dict(data)</code></td>
+<td>Рекурсивно обробляє словник (структурований лог), застосовуючи правила політики безпеки.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="privacysecuritypy"><code>privacy/security.py</code></h3>
+<p>Контроль доступу та автентифікація суб'єктів (Access Control &amp; Subject Verification).</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_current_principal(request, authorization, x_user_id, x_user_role)</code></td>
+<td>Витягує автентифікованого користувача із заголовків Authorization або X-User-Id.</td>
+</tr>
+<tr>
+<td><code>verify_subject_access(principal, subject_id)</code></td>
+<td>Перевіряє право доступу principal до даних subject_id (захист від IDOR).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="privacyservicepy"><code>privacy/service.py</code></h3>
+<p>2-  Сервісний шар реалізації вимог GDPR (Privacy Engineering Service).</p>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_runner_or_404(db, runner_id)</code></td>
+<td>Отримує профіль бігуна за ID або повертає 404 без витоку деталей.</td>
+</tr>
+<tr>
+<td><code>export_personal_data(db, runner_id, actor_id, correlation_id)</code></td>
+<td>Формує структурований пакет персональних даних суб'єкта.</td>
+</tr>
+<tr>
+<td><code>anonymize_user_data(db, runner_id, actor_id, correlation_id)</code></td>
+<td>Виконує транзакційний та ідемпотентний workflow незворотної анонімізації.</td>
+</tr>
+<tr>
+<td><code>grant_consent(db, runner_id, purpose, policy_version, source)</code></td>
+<td>Реєструє надання згоди для конкретної мети із фіксацією версії та аудиту.</td>
+</tr>
+<tr>
+<td><code>revoke_consent(db, runner_id, purpose, source)</code></td>
+<td>Негайно відкликає згоду суб'єкта даних із фіксацією у журналі аудиту (Zero Delay).</td>
+</tr>
+<tr>
+<td><code>get_user_consents(db, runner_id)</code></td>
+<td>Повертає перелік актуальних згод користувача.</td>
+</tr>
+<tr>
+<td><code>get_consent_history(db, runner_id)</code></td>
+<td>Повертає повну історію змін згод (Accountability log).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Теги:</strong> #api</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Востаннє оновлено">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 листопада 2026 р. 22:23:29 UTC">28 листопада 2026 р.</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Створено">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 листопада 2026 р. 22:23:29 UTC">28 листопада 2026 р.</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Повернутись нагору
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u0421\u043a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0429\u0435 1 \u0437\u0431\u0456\u0433 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.more.other": "\u0429\u0435 # \u0437\u0431\u0456\u0433\u0456\u0432 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.none": "\u0417\u0431\u0456\u0433\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0437\u0431\u0456\u0433", "search.result.other": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e # \u0437\u0431\u0456\u0433\u0456\u0432", "search.result.placeholder": "\u0420\u043e\u0437\u043f\u043e\u0447\u043d\u0456\u0442\u044c \u043f\u0438\u0441\u0430\u0442\u0438 \u0434\u043b\u044f \u043f\u043e\u0448\u0443\u043a\u0443", "search.result.term.missing": "\u041d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0442\u0443", "select.version": "\u041e\u0431\u0440\u0430\u0442\u0438 \u0432\u0435\u0440\u0441\u0456\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
