@@ -1,0 +1,21 @@
+# Обов'язкові рев'юери документації та API-контрактів (Documentation Ownership)
+# Зміна файлів у зазначених шляхах не може бути злита без схвалення власників.
+
+# Загальна документація та база знань (Tetiana — Documentation Owner, Natalia — Reviewer)
+/docs/                          @Tetiana-06 @Natalia-Kovalenko
+/README.md                      @Tetiana-06 @Natalia-Kovalenko
+/mkdocs.yml                     @Tetiana-06 @Olena-Melnyk
+/CHANGELOG.md                   @Tetiana-06
+
+# Рівень 2: Developer Docs
+/docs/developer/                @Tetiana-06 @Natalia-Kovalenko
+
+# Рівень 3: API-контракти (OpenAPI, Spectral)
+/docs/api/                      @Tetiana-06 @Olena-Melnyk
+
+# Рівень 4: Архітектура (SDD, ISD, ADR)
+/docs/architecture/             @Tetiana-06 @Dmytro-Shevchenko
+
+# CI/CD-конвеєри та скрипти якості
+/.github/workflows/             @Tetiana-06 @Dmytro-Shevchenko
+/scripts/                       @Tetiana-06 @Natalia-Kovalenko

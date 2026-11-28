@@ -6,14 +6,33 @@
 
 ---
 
-## Архітектурний паспорт системи
+## Чотирирівнева піраміда документації (Documentation as Code)
 
-Повна інженерна документація за стандартом Documentation as Code розташована в каталозі `docs/`:
-- **[System Design Document (SDD)](docs/sdd.md)**: C4-діаграма контейнерів, декомпозиція сервісів, ER-модель даних та API-контракти.
-- **[Infrastructure Specification Document (ISD)](docs/isd.md)**: топологія розгортання (Dev / Compose / Cloud), матриця змінних середовища, CI/CD конвеєр, цільові метрики RTO ($\le 15$ хв) та RPO ($\le 1$ год).
-- **[Architecture Decision Records (ADR)](docs/architecture/adr/README.md)**: кущ архітектурних рішень (ADR-0001: Гібридне сховище даних SQLite/PostgreSQL, ADR-0002: Модульний моноліт FastAPI).
-- **[Регламент супроводу документації](docs/maintenance.md)**: власники документів, інтервали перегляду та правило «зміна коду = зміна документації».
-- **[Пакет передачі знань (Handover Package)](docs/handover.md)**: онбординг, декларація Bus Factor та процедура супроводу.
+Документація побудована за принципом **Single Source of Truth**:
+
+1. **Рівень 1 — Огляд і швидкий старт (`README.md`)**: призначення проєкту та запуск за 5 хвилин.
+2. **Рівень 2 — Developer Docs (`docs/developer/`)**:
+   - [Правила внеску та чек-лист docs-or-don't-merge](docs/developer/CONTRIBUTING.md)
+   - [Налаштування локального середовища](docs/developer/setup.md)
+   - [Регламент супроводу документації](docs/developer/maintenance.md)
+   - [Пакет передачі знань (Handover)](docs/developer/handover.md)
+3. **Рівень 3 — API Docs (`docs/api/`)**:
+   - [OpenAPI-контракт 3.0.3](docs/api/openapi.yaml) та [Інтерактивний Swagger UI](docs/api/index.md)
+   - [Автогенерований довідник коду (Docstrings)](docs/api/code-reference.md)
+4. **Рівень 4 — Architecture Docs (`docs/architecture/`)**:
+   - [System Design Document (SDD)](docs/architecture/sdd.md)
+   - [Infrastructure Specification Document (ISD)](docs/architecture/isd.md)
+   - [Реєстр архітектурних рішень (ADR-0001..0003)](docs/architecture/adr/README.md)
+
+### Таблиця документаційних перевірок (Definition of Done)
+
+| Об’єкт перевірки | Інструмент / Механізм | Критерій проходження (Quality Gate) |
+|---|---|---|
+| **API-контракти (`docs/api/openapi.yaml`)** | Spectral (`spectral lint`) | `0 errors`, наявні `description`, `example`, єдина схема `Error` |
+| **Стиль Markdown (`README.md`, `docs/`)** | markdownlint (`markdownlint-cli`) | `0 errors` форматування та структури |
+| **Зв’язність і збірка сайту** | MkDocs Material (`mkdocs build --strict`) | Exit Code `0`, відсутні биті посилання та orphan-сторінки |
+| **Актуальність документів** | YAML front matter + `scripts/check_docs_freshness.py` | Перевірка `review_date` і перевід застарілих у `status: deprecated` |
+| **Власники рев’ю** | `.github/CODEOWNERS` | Обов’язковий аппрув рев’юерів для `docs/` |
 
 ---
 

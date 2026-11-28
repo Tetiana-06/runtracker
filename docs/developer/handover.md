@@ -1,10 +1,21 @@
+---
+owner: Tetiana
+status: published
+review_date: 2027-02-28
+tags:
+  - ops
+---
+
 # Пакет передачі знань (Handover Package)
 
 **Проєкт:** RunTracker  
 **Версія системи:** 1.0.0  
 **Цільова аудиторія:** Команда супроводу, нові розробники (Onboarding Engineers), Tech Lead, DevOps  
 **Дата підготовки:** 2026-11-15  
-**Стан готовності системи:** **Always Ready to Handover (PASS)**  
+**Власник:** Tetiana  
+**Стан готовності системи:** **Always Ready to Handover (PASS)**
+
+Пов’язані документи: [[setup]], [[CONTRIBUTING]], [[maintenance]], [[sdd]], [[isd]].
 
 ---
 
@@ -14,11 +25,11 @@
 
 | Документ | Призначення | Власник (Owner) | Цикл перегляду | Статус актуальності |
 |---|---|---|---|---|
-| [README.md](../README.md) | Швидкий старт, огляд можливостей, API-довідник | Documentation Governance Manager | 90 днів | **Актуальний (PASS)** |
-| [docs/sdd.md](sdd.md) | System Design Document (C4, сервіси, ER-схема, API) | Lead Software Architect | 180 днів | **Актуальний (PASS)** |
-| [docs/isd.md](isd.md) | Infrastructure Spec (Dev/Prod, CI/CD, RTO/RPO) | DevOps / SRE Lead | 90 днів | **Актуальний (PASS)** |
-| [docs/architecture/adr/](architecture/adr/README.md) | Реєстр архітектурних рішень (ADR-0001, ADR-0002) | Lead Software Architect | 180 днів | **Актуальний (PASS)** |
-| [docs/maintenance.md](maintenance.md) | Регламент перегляду та правило «Код = Документ» | Documentation Governance Manager | 90 днів | **Актуальний (PASS)** |
+| [Головна (Портал)](../index.md) | Швидкий старт, огляд 4 рівнів документації | Tetiana | 90 днів | **Актуальний (PASS)** |
+| [docs/architecture/sdd.md](../architecture/sdd.md) | System Design Document (C4, сервіси, ER-схема, API) | Tetiana | 180 днів | **Актуальний (PASS)** |
+| [docs/architecture/isd.md](../architecture/isd.md) | Infrastructure Spec (Dev/Prod, CI/CD, RTO/RPO) | Tetiana | 90 днів | **Актуальний (PASS)** |
+| [docs/architecture/adr/](../architecture/adr/README.md) | Реєстр архітектурних рішень (ADR-0001..0003) | Tetiana | 180 днів | **Актуальний (PASS)** |
+| [docs/developer/maintenance.md](maintenance.md) | Регламент перегляду та правило «Код = Документ» | Tetiana | 90 днів | **Актуальний (PASS)** |
 
 ---
 
@@ -37,11 +48,14 @@ flowchart LR
 ### Покрокові команди:
 
 1. **Крок 1: Отримання вихідного коду**
+
    ```bash
    git clone https://github.com/runtracker/runtracker.git
    cd runtracker
    ```
+
 2. **Крок 2: Налаштування віртуального оточення та встановлення залежностей**
+
    ```bash
    cd backend
    python -m venv .venv
@@ -49,22 +63,29 @@ flowchart LR
    # .venv\Scripts\activate     # Windows
    pip install -r requirements.txt
    ```
+
 3. **Крок 3: Ініціалізація бази даних та наповнення демо-даними**
+
    ```bash
    python seed.py
    # Створюється runtracker.db з 1 бігуном, 28 тренуваннями та 3 парами кросівок
    ```
+
 4. **Крок 4: Верифікація тестового покриття та воріт якості**
+
    ```bash
    pytest
    # Очікуваний результат: 58 passed, 0 failures
    radon cc -s -n C app/
    # Очікуваний результат: жодної функції з CC > 10
    ```
+
 5. **Крок 5: Запуск локального сервера розробки**
+
    ```bash
    uvicorn app.main:app --reload --port 8000
    ```
+
    Перевірте доступність інтерфейсу: <http://127.0.0.1:8000> та Swagger API: <http://127.0.0.1:8000/docs>.
 
 ---
@@ -72,6 +93,7 @@ flowchart LR
 ## 3. Декларація Bus Factor та усунення Single Points of Knowledge (SPOK)
 
 ### 3.1. Оцінка поточного Bus Factor
+
 - **Поточний показник Bus Factor системи:** **$BF = 1$** (критичний ризик).
 - **Пояснення:** Проєкт розроблявся одним студентом-автором. Раптова втрата ключового розробника («фактор автобуса») раніше створювала загрозу зупинки розвитку окремих складних підсистем.
 
@@ -89,7 +111,7 @@ flowchart LR
 Для повної ліквідації одиничних точок відмови у знаннях (Single Points of Failure) запроваджуються такі контрзаходи:
 
 1. **Паспортизація знань (Documentation as Code):**
-   - Усі архітектурні інваріанти зафіксовані в [sdd.md](sdd.md), [isd.md](isd.md) та ADR. Новий інженер отримує повну картину системи без потреби усного переказу.
+   - Усі архітектурні інваріанти зафіксовані в [sdd.md](../architecture/sdd.md), [isd.md](../architecture/isd.md) та ADR. Новий інженер отримує повну картину системи без потреби усного переказу.
 2. **Комплексне автотестування (Living Specifications):**
    - 58 юніт-, інтеграційних та смоук-тестів документують очікувану поведінку системи на рівні виконуваного коду.
 3. **Парне рецензування коду (Peer Reviewing & Knowledge Sharing):**
@@ -103,11 +125,12 @@ flowchart LR
 ## 4. Фінальний інженерний вердикт
 
 > ### СТАТУС СИСТЕМИ: **ALWAYS READY TO HANDOVER**
-> 
+>
 > **Обґрунтування:**  
+>
 > 1. Наявний повний комплект паспортизації: SDD, ISD, ADR, Maintenance Regime.  
 > 2. Контрольний краш-тест деградації документації успішно пройдено (FAIL $\to$ PASS): регламент відновлення актуальності довів свою працездатність.  
 > 3. Тестовий набір повністю зелений (58/58 тестів PASS, $CC \le 10$, покриття $\ge 80\%$).  
 > 4. Плейбук онбордингу дозволяє розгорнути робоче оточення менш ніж за 15 хвилин без допомоги автора проєкту.  
-> 
+>
 > Система повністю готова до передачі будь-якій зовнішній команді супроводу або новим розробникам.

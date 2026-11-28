@@ -1,0 +1,91 @@
+name: Documentation CI/CD
+
+on:
+  push:
+    branches: [main, docs_lab11]
+  pull_request:
+    branches: [main, docs_lab11]
+
+permissions:
+  contents: write
+
+jobs:
+  docs-quality-and-build:
+    name: Lint, Freshness Audit & MkDocs Strict Build
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Клонування репозиторію з повною історією Git для плагіна git-revision-date-localized
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 2. Налаштування Python та встановлення MkDocs Material із плагінами
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MkDocs Material and plugins
+        run: |
+          pip install --no-cache-dir \
+            mkdocs-material \
+            mkdocs-mermaid2-plugin \
+            mkdocs-git-revision-date-localized-plugin \
+            mkdocs-swagger-ui-tag \
+            pyyaml
+
+      # 3. Налаштування Node.js для перевірки стилю Markdown та контракту OpenAPI
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Lint Markdown files (markdownlint)
+        run: |
+          npx --yes markdownlint-cli README.md "docs/**/*.md" \
+            -i "docs/lab6" -i "docs/lab7" -i "docs/lab8" -i "docs/lab9" \
+            -i "docs/refactoring" -i "docs/violations"
+
+      - name: Lint OpenAPI contract (Spectral)
+        run: npx --yes @stoplight/spectral-cli lint docs/api/openapi.yaml
+
+      # 4. Безперервний аудит актуальності документів за YAML front matter (review_date)
+      - name: Check documentation freshness (review_date)
+        run: python scripts/check_docs_freshness.py
+
+      # 5. Сувора збірка сайту (Exit Code 1 при будь-якому попередженні)
+      - name: Strict MkDocs build (--strict)
+        run: mkdocs build --strict
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: docs-quality-and-build
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/docs_lab11')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MkDocs Material and plugins
+        run: |
+          pip install --no-cache-dir \
+            mkdocs-material \
+            mkdocs-mermaid2-plugin \
+            mkdocs-git-revision-date-localized-plugin \
+            mkdocs-swagger-ui-tag
+
+      - name: Configure Git author for gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Deploy static site to gh-pages branch
+        run: mkdocs gh-deploy --force

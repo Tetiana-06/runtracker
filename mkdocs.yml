@@ -1,0 +1,79 @@
+site_name: RunTracker Knowledge Base
+site_description: Корпоративна база знань та API-документація системи RunTracker (Documentation as Code)
+site_url: https://tetiana-06.github.io/runtracker/
+repo_url: https://github.com/Tetiana-06/runtracker
+repo_name: Tetiana-06/runtracker
+
+theme:
+  name: material
+  language: uk
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Перемкнути на темну тему
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Перемкнути на світлу тему
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang:
+        - uk
+        - en
+  - git-revision-date-localized:
+      enable_creation_date: true
+      fallback_to_build_date: true
+      type: date
+  - mermaid2
+  - swagger-ui-tag
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom
+
+exclude_docs: |
+  lab6/
+  lab7/
+  lab8/
+  lab9/
+  refactoring/
+  violations/
+
+nav:
+  - Головна (Рівень 1): index.md
+  - Розробникам (Рівень 2):
+      - Локальне середовище: developer/setup.md
+      - Правила внеску (CONTRIBUTING): developer/CONTRIBUTING.md
+      - Регламент супроводу: developer/maintenance.md
+      - Передача знань (Handover): developer/handover.md
+  - API Документація (Рівень 3):
+      - Інтерактивний Swagger UI: api/index.md
+      - Довідник коду (Docstrings): api/code-reference.md
+  - Архітектура (Рівень 4):
+      - Системний дизайн (SDD): architecture/sdd.md
+      - Специфікація інфраструктури (ISD): architecture/isd.md
+      - Реєстр ADR: architecture/adr/README.md
+      - "ADR-0001: Гібридна БД": architecture/adr/0001-hybrid-database-strategy-sqlite-postgresql.md
+      - "ADR-0002: FastAPI моноліт": architecture/adr/0002-fastapi-modular-monolith-architecture.md
+      - "ADR-0003: Documentation as Code": architecture/adr/0003-documentation-as-code-mkdocs-openapi.md
+  - Архів (Deprecated):
+      - Інструкція ЛР№1 (Deprecated): archive/LAB1_GUIDE.md

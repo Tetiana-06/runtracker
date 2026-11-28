@@ -1,0 +1,29 @@
+extends:
+  - spectral:oas
+
+rules:
+  operation-description:
+    description: Кожна API-операція повинна мати непорожній опис (description).
+    severity: error
+    given: "$.paths[*][get,post,put,patch,delete]"
+    then:
+      field: description
+      function: truthy
+
+  schema-must-have-example:
+    description: Кожна схема у components.schemas повинна містити приклад (example).
+    severity: error
+    given: "$.components.schemas[*]"
+    then:
+      field: example
+      function: truthy
+
+  error-responses-use-error-schema:
+    description: Коди помилок 4xx та 5xx повинні посилатися на спільну схему Error.
+    severity: error
+    given: "$.paths[*][*].responses[?(@property.match(/^[45]\\d\\d$/))].content['application/json'].schema"
+    then:
+      field: "$ref"
+      function: pattern
+      functionOptions:
+        match: "^#/components/schemas/Error$"

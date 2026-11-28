@@ -5,6 +5,9 @@ __pycache__/
 .coverage
 coverage.xml
 htmlcov/
+site/
+sdk_client/
+openapitools.json
 
 # Virtual environments
 .venv/
